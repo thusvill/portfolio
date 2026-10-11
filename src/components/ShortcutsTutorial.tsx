@@ -42,8 +42,7 @@ function ShortcutsTutorial({ open, onClose, onOpenTerminal }: ShortcutsTutorialP
   return (
     <dialog className="shortcuts-dialog" ref={dialogRef} aria-labelledby="shortcuts-title" onClose={onClose} onKeyDown={handleKeyDown}>
       <div className="shortcuts-dialog__heading">
-        <span>FIRST SESSION / SHORTCUTS</span>
-        <span aria-hidden="true">01—05</span>
+        <span>SHORTCUTS</span>
       </div>
       <div className="shortcuts-dialog__content">
         <p className="eyebrow">A few useful keys</p>

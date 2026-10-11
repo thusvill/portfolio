@@ -8,18 +8,16 @@ import ProjectLinks from './ProjectLinks'
 
 interface ProjectDialogProps {
   project: Project
-  index: number
-  total: number
   onClose: () => void
   onNavigate: (direction: -1 | 1) => void
 }
 
-function ProjectDialog({ project, index, total, onClose, onNavigate }: ProjectDialogProps) {
+function ProjectDialog({ project, onClose, onNavigate }: ProjectDialogProps) {
   const dialogRef = useRef<HTMLDialogElement>(null)
   const closeButtonRef = useRef<HTMLButtonElement>(null)
   const [selectedMediaIndex, setSelectedMediaIndex] = useState(0)
   const [lightboxOpen, setLightboxOpen] = useState(false)
-  const media = getProjectMedia(project.slug).filter((item) => item.group !== 'appicon')
+  const media = getProjectMedia(project.slug)
 
   useEffect(() => {
     const dialog = dialogRef.current
@@ -68,7 +66,7 @@ function ProjectDialog({ project, index, total, onClose, onNavigate }: ProjectDi
       }}
     >
       <div className="dialog-topbar">
-        <span>PROJECT RECORD / {String(index + 1).padStart(2, '0')}</span>
+        <span>PROJECT RECORD</span>
         <div className="dialog-controls">
           <button className="dialog-control" type="button" onClick={() => onNavigate(-1)} aria-label="Previous project" title="Previous project"><ChevronLeft size={17} /></button>
           <button className="dialog-control" type="button" onClick={() => onNavigate(1)} aria-label="Next project" title="Next project"><ChevronRight size={17} /></button>
@@ -127,7 +125,7 @@ function ProjectDialog({ project, index, total, onClose, onNavigate }: ProjectDi
           {media.length > 1 && (
             <>
               <p className="dialog-media-count" aria-live="polite">
-                {selectedMediaIndex + 1} / {media.length} · SWIPE OR TAP THUMBNAILS
+                SWIPE OR TAP THUMBNAILS
               </p>
               <div className="dialog-thumbnails" aria-label="Project screenshots">
                 {media.map((item, mediaIndex) => (
@@ -135,7 +133,7 @@ function ProjectDialog({ project, index, total, onClose, onNavigate }: ProjectDi
                     className="dialog-thumbnail"
                     type="button"
                     key={item.path}
-                    aria-label={`Show project media ${mediaIndex + 1}`}
+                    aria-label={`Show project media`}
                     aria-pressed={mediaIndex === selectedMediaIndex}
                     onClick={() => setSelectedMediaIndex(mediaIndex)}
                     onDoubleClick={() => {
@@ -156,7 +154,7 @@ function ProjectDialog({ project, index, total, onClose, onNavigate }: ProjectDi
         </div>
 
         <div className="dialog-details">
-          <p className="dialog-count">{project.category} / {String(index + 1).padStart(2, '0')} OF {String(total).padStart(2, '0')}</p>
+          <p className="dialog-count">{project.category}</p>
           <h2 id="dialog-project-title">{project.name}</h2>
           <p className="dialog-description">{project.description}</p>
 

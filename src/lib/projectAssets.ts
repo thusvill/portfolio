@@ -9,13 +9,13 @@ const imageFiles = Object.entries(
 export interface ProjectMedia {
   path: string
   url: string
-  group: 'thumbnail' | 'appicon' | 'screenshots' | 'other'
+  group: 'thumbnail' | 'screenshots' | 'other'
   type: 'image' | 'video'
 }
 
 export function getProjectMedia(slug: string): ProjectMedia[] {
   const projectFolder = `/img/${slug}/`
-  const order: Record<ProjectMedia['group'], number> = { thumbnail: 0, appicon: 1, screenshots: 2, other: 3 }
+  const order: Record<ProjectMedia['group'], number> = { thumbnail: 0, screenshots: 1, other: 2 }
 
   return imageFiles
     .filter(([path]) => path.toLowerCase().includes(projectFolder))
@@ -23,11 +23,9 @@ export function getProjectMedia(slug: string): ProjectMedia[] {
       const lowerPath = path.toLowerCase()
       const group: ProjectMedia['group'] = lowerPath.includes('/thumbnail/')
         ? 'thumbnail'
-        : lowerPath.includes('/appicon/')
-          ? 'appicon'
-          : lowerPath.includes('/screenshots/')
-            ? 'screenshots'
-            : 'other'
+        : lowerPath.includes('/screenshots/')
+          ? 'screenshots'
+          : 'other'
 
       const type: ProjectMedia['type'] = /\.(mp4|webm|ogv|mov)$/i.test(path) ? 'video' : 'image'
 

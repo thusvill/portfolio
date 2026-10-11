@@ -4,11 +4,10 @@ import ProjectArtwork from './ProjectArtwork'
 
 interface ProjectCardProps {
   project: Project
-  index: number
   onOpen: (projectId: string) => void
 }
 
-function ProjectCard({ project, index, onOpen }: ProjectCardProps) {
+function ProjectCard({ project, onOpen }: ProjectCardProps) {
   const status = project.isOngoing === undefined
     ? undefined
     : project.isOngoing ? 'ONGOING' : 'COMPLETED'
@@ -19,7 +18,7 @@ function ProjectCard({ project, index, onOpen }: ProjectCardProps) {
         <ProjectArtwork project={project} />
         <div className="project-card__body">
           <div className="project-card__meta">
-            <span>{String(index + 1).padStart(2, '0')} / {project.category}</span>
+            <span>{project.category}</span>
             {status && <span className={`project-status${project.isOngoing ? ' project-status--active' : ''}`}>{status}</span>}
           </div>
           <div className="project-card__title-row">

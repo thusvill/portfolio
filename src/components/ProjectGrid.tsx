@@ -9,8 +9,8 @@ interface ProjectGridProps {
 function ProjectGrid({ projects, onOpenProject }: ProjectGridProps) {
   return (
     <div className="project-grid">
-      {projects.map((project, index) => (
-        <ProjectCard key={project.id} project={project} index={index} onOpen={onOpenProject} />
+      {projects.map((project) => (
+        <ProjectCard key={project.id} project={project} onOpen={onOpenProject} />
       ))}
     </div>
   )

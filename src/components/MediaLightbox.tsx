@@ -63,7 +63,7 @@ function MediaLightbox({ media, index, projectName, onClose, onNavigate }: Media
       className="media-lightbox"
       role="dialog"
       aria-modal="true"
-      aria-label={`${projectName} image viewer, item ${index + 1} of ${media.length}`}
+      aria-label={`${projectName} image viewer`}
       onClick={(event) => {
         if (event.target === event.currentTarget) onClose()
       }}
@@ -87,7 +87,7 @@ function MediaLightbox({ media, index, projectName, onClose, onNavigate }: Media
       <div className="media-lightbox__backdrop" aria-hidden="true" onClick={onClose} />
       <div className="media-lightbox__topbar">
         <span className="media-lightbox__count">
-          {projectName} / {String(index + 1).padStart(2, '0')} OF {String(media.length).padStart(2, '0')}
+          {projectName}
         </span>
         <button
           className="dialog-control media-lightbox__close"
@@ -134,13 +134,13 @@ function MediaLightbox({ media, index, projectName, onClose, onNavigate }: Media
             muted
             loop
             playsInline
-            aria-label={`${projectName} preview ${index + 1}`}
+            aria-label={`${projectName} preview`}
           />
         ) : (
           <img
             key={item.url}
             src={item.url}
-            alt={`${projectName} screenshot ${index + 1} of ${media.length}`}
+            alt={`${projectName} screenshot`}
             draggable={false}
             onLoad={(event) => {
               const target = event.currentTarget
@@ -157,7 +157,7 @@ function MediaLightbox({ media, index, projectName, onClose, onNavigate }: Media
               key={entry.path}
               type="button"
               className="media-lightbox__thumbnail"
-              aria-label={`View image ${entryIndex + 1}`}
+              aria-label={`View image`}
               aria-pressed={entryIndex === index}
               onClick={() => onNavigate(entryIndex)}
             >

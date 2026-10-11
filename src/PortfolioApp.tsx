@@ -177,9 +177,9 @@ function PortfolioApp() {
           <span>thusvill<span className="wordmark__slash">/</span></span>
         </a>
         <nav className="topnav" aria-label="Main navigation">
-          <a href="#projects"><span>01</span> work</a>
-          <a href="#skills"><span>02</span> skills</a>
-          <a href="#contact"><span>03</span> contact</a>
+          <a href="#projects">work</a>
+          <a href="#skills">skills</a>
+          <a href="#contact">contact</a>
         </nav>
         <button className="theme-toggle icon-button" type="button" onClick={toggleTheme} aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`} title={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`}>
           {theme === 'light' ? <Moon size={17} /> : <Sun size={17} />}
@@ -199,21 +199,6 @@ function PortfolioApp() {
               <span className="intro-location">{profile.location}</span>
             </div>
           </div>
-
-          <aside className="intro-aside" aria-label="Profile details">
-            <div className="intro-aside__item">
-              <span>STUDY</span>
-              <p>{profile.education}</p>
-            </div>
-            <div className="intro-aside__item">
-              <span>GRAPHICS</span>
-              <p>Vulkan / RHI</p>
-            </div>
-            <div className="intro-aside__item">
-              <span>PLATFORMS</span>
-              <p>macOS / Linux / Android / tvOS</p>
-            </div>
-          </aside>
 
           <div className="intro-bottomline">
             <span>INDEPENDENT DEVELOPER</span>
@@ -245,8 +230,7 @@ function PortfolioApp() {
 
         <section className="projects-section page-section" id="projects" aria-labelledby="projects-title">
           <div className="section-heading">
-            <div><p className="eyebrow">A few things I have made</p><h2 id="projects-title">Selected work<span className="heading-count">[{String(projects.length).padStart(2, '0')}]</span></h2></div>
-            <span className="section-index">INDEX / 01</span>
+            <div><p className="eyebrow">A few things I have made</p><h2 id="projects-title">Selected work</h2></div>
           </div>
           <ProjectGrid projects={projects} onOpenProject={openProject} />
         </section>
@@ -254,7 +238,6 @@ function PortfolioApp() {
         <section className="skills-section page-section" id="skills" aria-labelledby="skills-title">
           <div className="section-heading">
             <div><p className="eyebrow">Tools, languages, and practice</p><h2 id="skills-title">What I work with</h2></div>
-            <span className="section-index">STACK / 02</span>
           </div>
           <SkillsSection />
         </section>
@@ -277,8 +260,6 @@ function PortfolioApp() {
       {activeProjectIndex !== null && (
         <ProjectDialog
           project={projects[activeProjectIndex]}
-          index={activeProjectIndex}
-          total={projects.length}
           onClose={() => setActiveProjectIndex(null)}
           onNavigate={navigateProject}
         />

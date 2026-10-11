@@ -122,9 +122,9 @@ function Terminal({ onOpenProject, onExit, onToggleTheme, onSetFontSize, fontSiz
         'exit             hide this terminal',
       ]
     } else if (normalizedCommand === 'list projects') {
-      lines = projects.map((project, index) => {
+      lines = projects.map((project) => {
         const state = project.isOngoing === undefined ? '' : project.isOngoing ? ' [ongoing]' : ' [complete]'
-        return `${String(index + 1).padStart(2, '0')}  ${project.name}${state}`
+        return `${project.name}${state}`
       })
     } else if (normalizedCommand.startsWith('view project ')) {
       const project = findProject(trimmedCommand.slice('view project '.length))

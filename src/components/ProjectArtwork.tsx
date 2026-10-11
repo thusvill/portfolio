@@ -6,23 +6,16 @@ interface ProjectArtworkProps {
   media?: ProjectMedia | null
 }
 
-const monograms: Record<string, string> = {
-  'livewallpaper-macos': 'LW',
-  'advance-wallpaper-manager': 'AW',
-  'glow-player': 'GP',
-  'yt-music-downloader': 'YT',
-  'vector-vertex': 'VV',
-}
-
 function ProjectArtwork({ project, media }: ProjectArtworkProps) {
   const projectMedia = getProjectMedia(project.slug)
   const artwork = media === undefined
-    ? projectMedia.find((item) => item.group === 'appicon' && item.type === 'image')
+    ? projectMedia.find((item) => item.group === 'thumbnail')
+      ?? projectMedia.find((item) => item.group === 'screenshots')
       ?? projectMedia.find((item) => item.type === 'image')
     : media ?? undefined
 
   return (
-    <div className={`project-artwork${media === undefined && artwork?.group === 'appicon' ? ' project-artwork--icon' : ''}`}>
+    <div className="project-artwork">
       {artwork?.type === 'video' ? (
         <video
           src={artwork.url}
@@ -37,8 +30,7 @@ function ProjectArtwork({ project, media }: ProjectArtworkProps) {
         <img src={artwork.url} alt={`${project.name} project preview`} loading={media === undefined ? 'lazy' : 'eager'} />
       ) : (
         <div className="project-artwork__fallback">
-          <span className="project-artwork__serial">PROJECT / {project.id.slice(0, 2).toUpperCase()}</span>
-          <span className="project-artwork__glyph">{monograms[project.id] ?? 'PR'}</span>
+          <span className="project-artwork__glyph">{project.name.slice(0, 2).toUpperCase()}</span>
           <span className="project-artwork__lines">{project.category}<br />{project.technology[0]}</span>
           <span className="project-artwork__corner" aria-hidden="true" />
         </div>
