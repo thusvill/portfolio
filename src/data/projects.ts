@@ -76,7 +76,7 @@ export const projects: Project[] = [
     category: 'Game engine',
     technology: ['C++', 'Vulkan', 'RHI'],
     links: [
-      { label: 'GitHub repository', url: 'https://github.com/thusvill/VectorVertexOld' },
+      { label: 'GitHub repository', url: 'https://github.com/thusvill/vectorvertexpublic' },
     ],
   },
   {

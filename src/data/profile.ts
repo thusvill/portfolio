@@ -8,5 +8,5 @@ export const profile = {
   education: 'BSc Honours in Computer Science (Undergraduate), University of Kelaniya',
   github: 'https://github.com/thusvill',
   email: 'thusvill@gmail.com',
-  linkedin: 'https://www.linkedin.com/in/bios-thushvill-pansilushakthi-803366272',
+  linkedin: 'https://www.linkedin.com/in/thusvill',
 }
